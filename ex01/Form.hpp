@@ -10,8 +10,12 @@ class Form{
 		Form(std::string newName, int newGrade);
 		~Form();
 		Form& operator=(const Form& other);
-		int getGrade() const;
+
+		bool getIsSigned() const;
+		int getToSign() const;
+		int getToExec() const;
 		std::string getName() const;
+
 		class GradeTooHighException : public std::exception
 		{
 			public:
@@ -22,6 +26,7 @@ class Form{
 			public:
 				const char * what() const throw();
 		};
+
 		void beSigned(const Bureaucrat& bur);
 	private:
 		const std::string name;
