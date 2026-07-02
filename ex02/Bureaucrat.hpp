@@ -4,7 +4,8 @@
 #include <string>
 #include <exception>
 #include <iostream>
-#include "Form.hpp"
+// #include "AForm.hpp"
+class AForm;
 
 class Bureaucrat
 {
@@ -28,7 +29,7 @@ class Bureaucrat
 			public:
 				const char * what() const throw();
 		};
-		void signForm(Form& form) const;
+		void signForm(AForm& form) const;
 	private:
 		const std::string name;
 		int grade;

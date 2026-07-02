@@ -1,4 +1,5 @@
 #include "Bureaucrat.hpp"
+#include "Form.hpp"
 
 Bureaucrat::Bureaucrat() : name(""), grade(150)
 {
@@ -17,7 +18,7 @@ const char * Bureaucrat::GradeTooLowException::what() const throw()
 	return "Grade is too low";
 }
 
-Bureaucrat::Bureaucrat(std::string newName, int newGrade): name(newName), grade(0)
+Bureaucrat::Bureaucrat(std::string newName, int newGrade): name(newName), grade(newGrade)
 {
 	if (newGrade > 150)
 		throw GradeTooLowException();

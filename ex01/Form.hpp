@@ -1,13 +1,15 @@
 #ifndef FORM_HPP
 # define FORM_HPP
 
-#include "Bureaucrat.hpp"
+#include <string>
+#include <exception>
+class Bureaucrat;
 
 class Form{
 	public:
 		Form();
 		Form(const Form& other);
-		Form(std::string newName, int newGrade);
+		Form(std::string newName,  int toSignGrade, int toExecGrade);
 		~Form();
 		Form& operator=(const Form& other);
 
@@ -34,5 +36,7 @@ class Form{
 		const int toSign;
 		const int toExec;
 };
+
+std::ostream& operator<<(std::ostream& os, const Form& obj);
 
 #endif

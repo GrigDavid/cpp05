@@ -1,4 +1,5 @@
 #include "Form.hpp"
+#include "Bureaucrat.hpp"
 
 Form::Form() : name(""), isSigned(false), toSign(150), toExec(150)
 {}
@@ -10,12 +11,16 @@ toSign(other.toSign),
 toExec(other.toExec)
 {}
 
-Form::Form(std::string newName, int newGrade) :
+Form::Form(std::string newName, int toSignGrade, int toExecGrade) :
 name(newName),
 isSigned(false),
-toSign(newGrade),
-toExec(newGrade)
+toSign(toSignGrade),
+toExec(toExecGrade)
 {
+	if (toSignGrade < 1 || toExecGrade < 1)
+		throw GradeTooHighException();
+	if (toSignGrade > 150 || toExecGrade > 150)
+		throw GradeTooLowException();
 }
 
 Form::~Form()

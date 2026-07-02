@@ -10,11 +10,11 @@ toSign(other.toSign),
 toExec(other.toExec)
 {}
 
-AForm::AForm(std::string newName, int newGrade) :
+AForm::AForm(std::string newName, int toSignGrade, int toExecGrade) :
 name(newName),
 isSigned(false),
-toSign(newGrade),
-toExec(newGrade)
+toSign(toSignGrade),
+toExec(toExecGrade)
 {
 }
 
@@ -67,6 +67,11 @@ const char * AForm::GradeTooLowException::what() const throw()
 	return "Grade is too low";
 }
 
+const char * AForm::FormNotSignedException::what() const throw()
+{
+	return "Form is not signed";
+}
+
 std::ostream& operator<<(std::ostream& os, const AForm& obj)
 {
 	if (obj.getIsSigned())
@@ -75,4 +80,13 @@ std::ostream& operator<<(std::ostream& os, const AForm& obj)
 		os << obj.getName() << ", Form is not signed, grade to sign is ";
 	os << obj.getToSign() << ", grade to execute is " << obj.getToExec() << ".";
     return os;
+}
+
+void AForm::execute(Bureaucrat const & executor) const
+{
+	if (!isSigned)
+		throw FormNotSignedException();
+	if (executor.getGrade() > toExec)
+		throw GradeTooLowException();
+	executeAction();
 }
