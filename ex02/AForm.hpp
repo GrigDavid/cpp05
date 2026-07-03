@@ -1,7 +1,9 @@
 #ifndef AFORM_HPP
 # define AFORM_HPP
 
-#include "Bureaucrat.hpp"
+#include <string>
+#include <exception>
+class Bureaucrat;
 
 class AForm{
 	public:
@@ -41,5 +43,8 @@ class AForm{
 		const int toExec;
 		virtual void executeAction() const = 0;
 };
+
+
+std::ostream& operator<<(std::ostream& os, const AForm& obj);
 
 #endif

@@ -1,4 +1,5 @@
 #include "AForm.hpp"
+#include "Bureaucrat.hpp"
 
 AForm::AForm() : name(""), isSigned(false), toSign(150), toExec(150)
 {}
@@ -16,6 +17,10 @@ isSigned(false),
 toSign(toSignGrade),
 toExec(toExecGrade)
 {
+	if (toSignGrade < 1 || toExecGrade < 1)
+		throw GradeTooHighException();
+	if (toSignGrade > 150 || toExecGrade > 150)
+		throw GradeTooLowException();
 }
 
 AForm::~AForm()

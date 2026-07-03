@@ -35,6 +35,5 @@ void ShrubberyCreationForm::executeAction() const
 		return ;//bad file exception mb???
 	}
 	outFile << "       /\\\n      /**\\\n     /****\\\n    /******\\\n   /********\\\n       ||\n       ||" << std::endl;
-	//Creates a file <target>_shrubbery in the working directory and writes ASCII trees inside it.
 }
 
