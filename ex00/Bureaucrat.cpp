@@ -1,8 +1,7 @@
 #include "Bureaucrat.hpp"
 
 Bureaucrat::Bureaucrat() : name(""), grade(150)
-{
-}
+{}
 
 Bureaucrat::Bureaucrat(const Bureaucrat& other): name(other.name), grade(other.grade)
 {}

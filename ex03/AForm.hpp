@@ -3,6 +3,7 @@
 
 #include <string>
 #include <exception>
+#include <iostream>
 class Bureaucrat;
 
 class AForm{
@@ -10,7 +11,7 @@ class AForm{
 		AForm();
 		AForm(const AForm& other);
 		AForm(std::string newName, int toSignGrade, int toExecGrade);
-		~AForm();
+		virtual ~AForm();
 		AForm& operator=(const AForm& other);
 
 		bool getIsSigned() const;

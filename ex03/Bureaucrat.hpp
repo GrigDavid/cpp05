@@ -29,6 +29,7 @@ class Bureaucrat
 				const char * what() const throw();
 		};
 		void signForm(AForm& form) const;
+		void executeForm(AForm const & form) const;
 	private:
 		const std::string name;
 		int grade;
