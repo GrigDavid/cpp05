@@ -12,7 +12,7 @@ int main()
 		std::cout << babken << std::endl;
 
 		Bureaucrat martin("Martin", 200);
-		std::cout << babken << std::endl;
+		std::cout << martin << std::endl;
 	}
 	catch (const std::exception& e)
 	{

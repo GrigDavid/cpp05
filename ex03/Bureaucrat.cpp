@@ -24,7 +24,6 @@ Bureaucrat::Bureaucrat(std::string newName, int newGrade): name(newName), grade(
 		throw GradeTooLowException();
 	if (newGrade < 1)
 		throw GradeTooHighException();
-	grade = newGrade;
 }
 
 Bureaucrat::~Bureaucrat()
@@ -92,10 +91,8 @@ void Bureaucrat::executeForm(AForm const & form) const
 {
 	try
 	{
-		{
-			form.execute(*this);
-			std::cout << name << " executed " << form.getName() << std::endl;
-		}
+		form.execute(*this);
+		std::cout << name << " executed " << form.getName() << std::endl;
 	}
 	catch(const std::exception& e)
 	{

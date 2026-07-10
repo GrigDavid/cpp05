@@ -31,8 +31,8 @@ std::string ShrubberyCreationForm::getTarget() const
 void ShrubberyCreationForm::executeAction() const
 {
 	std::ofstream outFile ((target + "_shrubbery").c_str());
-	if (!outFile.good()) {
-		return ;//bad file exception mb???
+	if (!outFile) {
+		throw std::runtime_error ("Unable to open the file.");
 	}
 	outFile << "       /\\\n      /**\\\n     /****\\\n    /******\\\n   /********\\\n       ||\n       ||" << std::endl;
 }

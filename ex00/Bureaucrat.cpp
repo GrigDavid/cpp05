@@ -16,13 +16,12 @@ const char * Bureaucrat::GradeTooLowException::what() const throw()
 	return "Grade is too low";
 }
 
-Bureaucrat::Bureaucrat(std::string newName, int newGrade): name(newName), grade(0)
+Bureaucrat::Bureaucrat(std::string newName, int newGrade): name(newName), grade(newGrade)
 {
 	if (newGrade > 150)
 		throw GradeTooLowException();
 	if (newGrade < 1)
 		throw GradeTooHighException();
-	grade = newGrade;
 }
 
 Bureaucrat::~Bureaucrat()

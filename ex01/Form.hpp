@@ -10,7 +10,7 @@ class Form{
 	public:
 		Form();
 		Form(const Form& other);
-		Form(std::string newName,  int toSignGrade, int toExecGrade);
+		Form(std::string newName, int toSignGrade, int toExecGrade);
 		~Form();
 		Form& operator=(const Form& other);
 
