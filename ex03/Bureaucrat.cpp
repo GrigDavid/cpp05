@@ -75,10 +75,8 @@ void Bureaucrat::signForm(AForm& form) const
 {
 	try
 	{
-		{
-			form.beSigned(*this);
-			std::cout << name << " signed " << form.getName() << std::endl;
-		}
+		form.beSigned(*this);
+		std::cout << name << " signed " << form.getName() << std::endl;
 	}
 	catch(const std::exception& e)
 	{

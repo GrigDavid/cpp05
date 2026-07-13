@@ -16,15 +16,15 @@ int main()
 	form = someRandomIntern.makeForm("robotomy request", "Bender");
 	bur.signForm(*form);
 	bur.executeForm(*form);
-
+	delete form;
 	form = someRandomIntern.makeForm("shrubbery creation", "Bender");
 	bur.signForm(*form);
 	bur.executeForm(*form);
-
+	delete form;
 	form = someRandomIntern.makeForm("presidential pardon", "Bender");
 	bur.signForm(*form);
 	bur.executeForm(*form);
-
+	delete form;
 
 	form = someRandomIntern.makeForm("Earth destruction", "Bender");
 	if (!form)
