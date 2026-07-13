@@ -3,14 +3,13 @@
 
 int main()
 {
-	try
-	{
-		
-	}
-	catch (std::exception& e)
-	{
-		std::cerr << e.what() << std::endl;
-	}
+	Bureaucrat high("Stan", 4);
+	Bureaucrat low("Lee", 120);
+	Form frm("politech destruction form", 20, 120);
+	Form frm2("politech renovation form", 20, 120);
+
+	high.signForm(frm);
+	low.signForm(frm2);
 
 	return 0;
 }

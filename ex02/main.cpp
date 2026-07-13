@@ -2,20 +2,31 @@
 #include "RobotomyRequestForm.hpp"
 #include "ShrubberyCreationForm.hpp"
 #include "Bureaucrat.hpp"
+#include <cstdlib>
+#include <ctime>
 
 int main()
 {
-	try
-	{
-		ShrubberyCreationForm shrubbery("home");
+	std::srand(std::time(0));
 
-		shrubbery.beSigned(Bureaucrat("John", 1));
-		shrubbery.execute(Bureaucrat("John", 1));
-	}
-	catch (const std::exception& e)
-	{
-		std::cerr << e.what() << std::endl;
-	}
+	Bureaucrat high("CEOs nephew", 3);
+	Bureaucrat low("Intern with PhD", 120);
+
+	ShrubberyCreationForm shrubbery("random");
+	PresidentialPardonForm presidential("criminal");
+	RobotomyRequestForm robotomy("mouse");
+
+	high.executeForm(shrubbery);
+	low.executeForm(robotomy);
+	low.signForm(presidential);
+	high.signForm(robotomy);
+	low.executeForm(robotomy);
+	high.signForm(presidential);
+	high.executeForm(presidential);
+	high.executeForm(shrubbery);
+	for (int i = 0; i < 10; i++)
+		high.executeForm(robotomy);
+
 
 	return 0;
 }

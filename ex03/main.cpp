@@ -2,20 +2,28 @@
 #include "RobotomyRequestForm.hpp"
 #include "ShrubberyCreationForm.hpp"
 #include "Bureaucrat.hpp"
+#include "Intern.hpp"
 
 int main()
 {
-	try
-	{
-		ShrubberyCreationForm shrubbery("home");
+	Intern someRandomIntern;
+	Bureaucrat bur("Mike", 1);
+	AForm* form;
+	form = someRandomIntern.makeForm("robotomy request", "Bender");
+	bur.signForm(*form);
+	bur.executeForm(*form);
 
-		shrubbery.beSigned(Bureaucrat("John", 1));
-		shrubbery.execute(Bureaucrat("John", 1));
-	}
-	catch (const std::exception& e)
-	{
-		std::cerr << e.what() << std::endl;
-	}
+	form = someRandomIntern.makeForm("shrubbery creation", "Bender");
+	bur.signForm(*form);
+	bur.executeForm(*form);
 
+	form = someRandomIntern.makeForm("presidential pardon", "Bender");
+	bur.signForm(*form);
+	bur.executeForm(*form);
+
+
+	form = someRandomIntern.makeForm("Earth destruction", "Bender");
+	if (!form)
+		std::cout << "form is null" << std::endl;
 	return 0;
 }
