@@ -3,9 +3,13 @@
 #include "ShrubberyCreationForm.hpp"
 #include "Bureaucrat.hpp"
 #include "Intern.hpp"
+#include <cstdlib>
+#include <ctime>
 
 int main()
 {
+	std::srand(std::time(0));
+
 	Intern someRandomIntern;
 	Bureaucrat bur("Mike", 1);
 	AForm* form;
