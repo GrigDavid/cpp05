@@ -14,14 +14,17 @@ int main()
 	Bureaucrat bur("Mike", 1);
 	AForm* form;
 	form = someRandomIntern.makeForm("robotomy request", "Bender");
+	std::cout << *form << std::endl;
 	bur.signForm(*form);
 	bur.executeForm(*form);
 	delete form;
 	form = someRandomIntern.makeForm("shrubbery creation", "Bender");
+	std::cout << *form << std::endl;
 	bur.signForm(*form);
 	bur.executeForm(*form);
 	delete form;
 	form = someRandomIntern.makeForm("presidential pardon", "Bender");
+	std::cout << *form << std::endl;
 	bur.signForm(*form);
 	bur.executeForm(*form);
 	delete form;

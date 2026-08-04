@@ -12,9 +12,9 @@ int main()
 	Bureaucrat high("CEOs nephew", 3);
 	Bureaucrat low("Intern with PhD", 120);
 
-	ShrubberyCreationForm shrubbery("random");
-	PresidentialPardonForm presidential("criminal");
-	RobotomyRequestForm robotomy("mouse");
+	ShrubberyCreationForm shrubbery("Manument");
+	PresidentialPardonForm presidential("gorcarar");
+	RobotomyRequestForm robotomy("Morty");
 
 	high.executeForm(shrubbery);
 	low.executeForm(robotomy);
@@ -23,10 +23,10 @@ int main()
 	low.executeForm(robotomy);
 	high.signForm(presidential);
 	high.executeForm(presidential);
+	high.signForm(shrubbery);
 	high.executeForm(shrubbery);
 	for (int i = 0; i < 10; i++)
 		high.executeForm(robotomy);
-
 
 	return 0;
 }
